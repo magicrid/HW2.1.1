@@ -20,9 +20,9 @@ int main()
 {
     setlocale(LC_ALL, "RU");
 
-    seasons season = static_cast<seasons>(1);
+    int seas{ 1 };
+    seasons season = seasons::january;
 
-    int seas = season;
     while (seas!=0)
     {
         std::cout << "Введите номер месяца: ";
@@ -34,7 +34,9 @@ int main()
             break;
         }
 
-        switch (seas)
+        season = static_cast<seasons>(seas);
+
+        switch (season)
         {
         case january:std::cout << "Январь " << std::endl;break;
         case february:std::cout << "Февраль " << std::endl;break;
